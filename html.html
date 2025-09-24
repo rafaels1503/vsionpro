@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VsionPro Funil Hacker</title>
+<style>
+  body {
+    margin:0; padding:0; background:#111; color:#fff; font-family:'Courier New', monospace;
+    overflow-x:hidden; display:flex; justify-content:center; align-items:flex-start; height:100vh;
+    padding-top:60px; /* descer um pouco o conteúdo */
+  }
+  .center-box {
+    max-width: 800px; margin:50px auto; padding:30px; border:2px solid #4CAF50;
+    border-radius:12px; background:rgba(0,255,0,0.05); text-align:center;
+  }
+  h2, h3, p { margin:15px 0; }
+  button {
+    padding:12px 24px; margin:10px; font-size:16px;
+    border:none; border-radius:8px; cursor:pointer; color:#fff;
+  }
+  .btn-green { background:#4CAF50; color:#fff; }
+  .btn-black { background:#000; color:#fff; }
+  .btn-red { background:#f44336; color:#fff; }
+  .red-text { color:red; }
+  .module-imgs img { max-width:120px; margin:5px; border-radius:8px; }
+  #code-rain { 
+    position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;
+    font-family: monospace; font-size:14px; color:#0f0; overflow:hidden;
+  }
+</style>
+</head>
+<body>
+
+<!-- Som de fundo suspense hacker -->
+<audio id="bg-audio" src="suspense.mp3" autoplay loop></audio>
+<audio id="key-sound" src="tecla.mp3"></audio>
+
+<!-- Código descendo estilo hacker -->
+<canvas id="code-rain"></canvas>
+
+<div id="app">
+
+  <!-- ETAPA 0: Liberar Acesso -->
+  <div id="step-0" class="center-box">
+    <h2>🔒 Liberar Acesso</h2>
+    <button class="btn-black" onclick="nextStep(1, 'Acesso liberado')">Liberar Acesso</button>
+  </div>
+
+  <!-- ETAPA 1: Início do Sistema -->
+  <div id="step-1" class="center-box" style="display:none;">
+    <pre>$>Iniciando sistema...
+$>Carregando recursos...
+$>Estabelecendo conexão segura...
+$>Escolha seu caminho...
+Quem tá lucrando no digital hoje não perde tempo:</pre>
+    <button class="btn-green" onclick="nextStep(2)">Próximo</button>
+  </div>
+
+  <!-- ETAPA 2: NEGADO -->
+  <div id="step-2" class="center-box" style="display:none;">
+    <pre>NEGADO
+SISTEMA: OGM_FRAME.EXE I
+> Você não foi convidado. Mas agora está aqui...
+> Prepare-se para infiltrar o sistema mais lucrativo do submundo digital.</pre>
+    <p>Eu não sou teu guru de Instagram. Não uso ring light. Não vendo curso parcelado.</p>
+    <ul style="text-align:left;">
+      <li>Transforma público frio em lead quente - sem VSL</li>
+      <li>Usa tráfego agressivo, assertivo e invisível</li>
+      <li>Vende sem rosto, sem stories, sem implorar atenção</li>
+      <li>Modo stealth, faturamento anônimo</li>
+    </ul>
+    <button class="btn-red" onclick="nextStep(3, 'Acesso negado')">INFILTRAR SISTEMA</button>
+  </div>
+
+  <!-- ETAPAS DE PERGUNTAS -->
+  <div id="step-3" class="center-box" style="display:none;">
+    <h3>Você já tentou vender algo online?</h3>
+    <button class="btn-green" onclick="nextStep(4)">A. Nunca tentei</button>
+    <button class="btn-green" onclick="nextStep(4)">B. Fiz algumas vendas</button>
+    <button class="btn-green" onclick="nextStep(4)">C. Vendo todo dia mas quero escalar</button>
+    <button class="btn-green" onclick="nextStep(4)">D. Tentei de tudo e não consegui</button>
+  </div>
+
+  <div id="step-4" class="center-box" style="display:none;">
+    <h3>Quanto tempo você tem por dia pra aplicar um método no piloto automático?</h3>
+    <button class="btn-green" onclick="nextStep(5)">A. Só à noite depois do trampo</button>
+    <button class="btn-green" onclick="nextStep(5)">B. 2 a 3h/dia</button>
+    <button class="btn-green" onclick="nextStep(5)">C. Full-time</button>
+    <button class="btn-green" onclick="nextStep(5)">D. Nem sei</button>
+  </div>
+
+  <div id="step-5" class="center-box" style="display:none;">
+    <h3>Qual dessas frases mais te define?</h3>
+    <button class="btn-green" onclick="nextStep(6)">A. Quero grana rápido</button>
+    <button class="btn-green" onclick="nextStep(6)">B. Viver no ghost mode</button>
+    <button class="btn-green" onclick="nextStep(6)">C. Copiar e vender já</button>
+    <button class="btn-green" onclick="nextStep(6)">D. Sumir e lucrar calado</button>
+  </div>
+
+  <div id="step-6" class="center-box" style="display:none;">
+    <h3>Se você pudesse usar um sistema com IA que entrega tudo pronto... você usaria?</h3>
+    <button class="btn-green" onclick="nextStep(7)">A. Sim, esse é o combo perfeito</button>
+    <button class="btn-green" onclick="nextStep(7)">B. Só se não aparecer</button>
+    <button class="btn-green" onclick="nextStep(7)">C. Sim</button>
+    <button class="btn-green" onclick="nextStep(7)">D. Curioso</button>
+  </div>
+
+<!-- ETAPA 7: Aviso + Vídeo + Acesso Liberado -->
+<div id="step-7" class="center-box" style="display:none;">
+  <h3>⚠️ AVISO: Essa infiltração não tem mais volta</h3>
+  <p>Tu tá prestes a acessar o VsionPro. Sistema projetado para formar operadores que vendem no sigilo.</p>
+  <button class="btn-green" id="btn-release" onclick="releaseVideo(); speak('Acesso liberado')">Liberar Acesso</button>
+
+  <!-- Container do vídeo (inicialmente escondido) -->
+  <div id="video-container" style="display:none; margin-top:20px;">
+    <video id="vsl-video" width="200" controls>
+      <source src="videovsll.mov" type="video/mp4"> <!-- Troque aqui pelo nome do seu vídeo -->
+      Seu navegador não suporta vídeo.
+    </video>
+    <br>
+    <button class="btn-green" id="btn-access-video" style="display:none;" onclick="nextStep(8)">Acesso Liberado</button>
+  </div>
+</div>
+
+<script>
+// Função que libera o vídeo após clicar em "Liberar Acesso"
+function releaseVideo() {
+  document.getElementById('btn-release').style.display = 'none'; // Esconde botão inicial
+  setTimeout(() => {
+    document.getElementById('video-container').style.display = 'block'; // Mostra vídeo
+    const video = document.getElementById('vsl-video');
+    video.play(); // Começa o vídeo
+    video.onended = () => {
+      document.getElementById('btn-access-video').style.display = 'inline-block'; // Mostra botão acesso liberado
+    };
+  }, 3000); // 3 segundos de delay antes de mostrar o vídeo
+}
+</script>
+
+
+
+  <div id="step-8" class="center-box" style="display:none;">
+    <h3>Me responde, qual dessas metas mais combina com você?</h3>
+    <button class="btn-green" onclick="nextStep(9)">A. Fazer minha primeira venda hoje</button>
+    <button class="btn-green" onclick="nextStep(9)">B. Viver de renda constante</button>
+    <button class="btn-green" onclick="nextStep(9)">C. Campanhas sem depender de ninguém</button>
+    <button class="btn-green" onclick="nextStep(9)">D. Lucro no silêncio</button>
+  </div>
+
+<!-- ETAPA: Fotos e módulos -->
+<div id="step-9" class="center-box" style="display:none;">
+  <img src="foto principal.png" alt="Rafael" style="max-width:200px; border-radius:12px; margin:10px;">
+  <img src="apresentaçao1.png" alt="Imagem Extra" style="max-width:200px; border-radius:12px; margin:10px;">
+  <img src="desing.png" alt="Imagem 3" style="max-width:200px; border-radius:12px; margin:10px;">
+  <img src="fedbak.png" alt="Imagem 4" style="max-width:200px; border-radius:12px; margin:10px;">
+  
+  <button class="btn-green" onclick="nextStep(10)">Liberar outro acesso</button>
+</div>
+
+
+
+
+  <div id="step-10" class="center-box" style="display:none;">
+    <h3>Os 5 módulos do VsionPro:</h3>
+    <div class="module-imgs">
+      <img src="modulo1.png" alt="Módulo 1">
+      <img src="modulo2.png" alt="Módulo 2">
+      <img src="modulo3.png" alt="Módulo 3">
+      <img src="modulo4.png" alt="Módulo 4">
+      <img src="modulo5.png" alt="Módulo 5">
+      <img src="modulo6.png" alt="Módulo 6">
+    </div>
+    <button class="btn-green" onclick="nextStep(11)">liberando acessos</button>
+  </div>
+
+  <div id="step-11" class="center-box" style="display:none;">
+    <h3 class="red-text">ANTES DE DESBLOQUEAR TODO O SISTEMA</h3>
+    <button class="btn-green" onclick="nextStep(12)">A. Executar hoje mesmo</button>
+    <button class="btn-green" onclick="nextStep(12)">B. Ficar de papinho</button>
+    <button class="btn-green" onclick="nextStep(12)">C. Empurrar com a barriga</button>
+    <button class="btn-green" onclick="nextStep(12)">D. Fazer acontecer</button>
+    <button class="btn-black" onclick="nextStep(12)">Liberar Último Acesso</button>
+  </div>
+
+  <div id="step-12" class="center-box" style="display:none;">
+    <p>Você acabou de liberar o último acesso! </p>
+    <a href="https://pay.kiwify.com.br/SQOGs7X" target="_blank">
+      <button class="btn-green">desbloquear sistema</button>
+    </a>
+  </div>
+
+</div>
+
+<script>
+let currentStep = 0;
+
+function nextStep(step, speakText = '') {
+  document.getElementById(`step-${currentStep}`).style.display = 'none';
+  currentStep = step;
+  document.getElementById(`step-${currentStep}`).style.display = 'block';
+  if(speakText) speak(speakText);
+  playKey();
+}
+
+function speak(text){
+  if('speechSynthesis' in window){
+    const msg = new SpeechSynthesisUtterance(text);
+    window.speechSynthesis.speak(msg);
+  }
+}
+
+function playKey(){
+  const keyAudio = document.getElementById('key-sound');
+  keyAudio.currentTime = 0;
+  keyAudio.play();
+}
+
+/* Código Hacker Rain */
+const canvas = document.getElementById("code-rain");
+const ctx = canvas.getContext("2d");
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@$%&*";
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+const drops = [];
+for(let x=0;x<columns;x++) drops[x]=1;
+
+function draw(){
+  ctx.fillStyle="rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#0f0";
+  ctx.font = fontSize+"px monospace";
+  for(let i=0;i<drops.length;i++){
+    const text = letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+    if(drops[i]*fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+    drops[i]++;
+  }
+}
+setInterval(draw,50);
+</script>
+
+</body>
+</html>
